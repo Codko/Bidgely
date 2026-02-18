@@ -1,6 +1,6 @@
 "use client";
 import { useChatBot } from "@/hooks/use-chat";
-import { ChevronDown, Send } from "lucide-react";
+import { ChevronDown, Send, Mic } from "lucide-react";
 import React, { useState, useEffect, useRef } from "react";
 
 interface Message {
@@ -26,8 +26,6 @@ const Chatroom = () => {
   }, [messages]);
 
   const handleSendMessage = () => {
-    
-
     // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -63,12 +61,7 @@ const Chatroom = () => {
 
   const handleDummyClick = (question: string) => {
     setInputText(question);
-    // Optional: auto-send on click
-    // handleSendMessage();
-    // Ideally we want to set text then maybe user sends or auto-send.
-    // User request: "on clcking on it the message go inside the chat room" -> implies auto-send behavior
 
-    // Let's implement auto-send for dummy click
     const userMessage: Message = {
       id: Date.now().toString(),
       text: question,
@@ -175,6 +168,10 @@ const Chatroom = () => {
             onKeyDown={handleKeyDown}
             className="w-full rounded-2xl outline-none border-none shadow-sm h-14 relative p-4 pr-12 text-xl font-poppins"
             placeholder="Type Here"
+          />
+          <Mic
+            className="absolute text-[#499DD5] right-8 md:right-30 top-1/2 -translate-y-1/2 cursor-pointer hover:scale-110 transition-transform"
+            size={30}
           />
           <Send
             className="absolute text-[#499DD5] right-8 md:right-16 top-1/2 -translate-y-1/2 cursor-pointer hover:scale-110 transition-transform"
